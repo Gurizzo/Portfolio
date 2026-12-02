@@ -3,7 +3,7 @@ import { projects } from '../data.js'
 import { beep } from '../sound.js'
 import DemoModal from './DemoModal.jsx'
 
-const KIND_LABEL = { android: '📱 ANDROID DEMO', web: '🌐 WEB DEMO' }
+const KIND_LABEL = { android: '📱 ANDROID DEMO', windows: '🖥️ WINDOWS DEMO', web: '🌐 WEB DEMO' }
 
 export default function Projects({ onPlay }) {
   const [playing, setPlaying] = useState(null)

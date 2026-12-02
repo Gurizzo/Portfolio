@@ -44,9 +44,9 @@ export default function DemoModal({ project: p, onClose }) {
         </div>
 
         <div className="cabinet-actions">
-          {p.apk && (
-            <a className="btn btn-primary" href={p.apk} onClick={() => beep('coin')}>
-              ⬇ DESCARGAR APK
+          {p.download && (
+            <a className="btn btn-primary" href={p.download} onClick={() => beep('coin')}>
+              ⬇ DESCARGAR {p.downloadLabel || 'APK'}
             </a>
           )}
           <a className="btn" href={p.demo} target="_blank" rel="noreferrer" onClick={() => beep('select')}>

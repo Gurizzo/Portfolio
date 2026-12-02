@@ -59,9 +59,22 @@ export const trophies = [
 // Campos de cada proyecto:
 //   demo: URL de la demo (web o página del Release). Vacío → el botón lleva al repo.
 //   gif:  GIF de la demo; si está, PLAY abre el visor arcade dentro del portfolio.
-//   apk:  descarga directa de la APK (apps Android).
-//   kind: 'android' | 'web' → etiqueta de la tarjeta.
+//   download: descarga directa (APK, ZIP…). downloadLabel: texto del botón (por defecto 'APK').
+//   kind: 'android' | 'windows' | 'web' → etiqueta de la tarjeta.
 export const projects = [
+  {
+    title: 'LIBERADOR ONEDRIVE',
+    description: 'App de escritorio y servicio de Windows que mueven automáticamente los clips y capturas de Xbox fuera de OneDrive para liberar espacio. Incluye modo demo.',
+    tech: ['C#', 'WPF', '.NET 10'],
+    difficulty: 4,
+    color: 'cyan',
+    kind: 'windows',
+    demo: 'https://github.com/Gurizzo/Liberador-OneDrive/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/Liberador-OneDrive/main/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/Liberador-OneDrive/releases/download/v1.0.0/LiberadorOneDrive-v1.0.0-win-x64.zip',
+    downloadLabel: 'ZIP',
+    code: 'https://github.com/Gurizzo/Liberador-OneDrive',
+  },
   {
     title: 'UYPS · GPS URUGUAY',
     description: 'Navegador GPS sin conexión para Uruguay, en el teléfono y en Android Auto: rutas giro a giro con voz, sentidos de calles, prohibiciones de giro, vista 3D y búsqueda de lugares cercanos.',
@@ -71,7 +84,7 @@ export const projects = [
     kind: 'android',
     demo: 'https://github.com/Gurizzo/GPS-Uruguay/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/GPS-Uruguay/main/docs/demo.gif',
-    apk: 'https://github.com/Gurizzo/GPS-Uruguay/releases/download/v1.2.0/UYPS-1.2.0.apk',
+    download: 'https://github.com/Gurizzo/GPS-Uruguay/releases/download/v1.2.0/UYPS-1.2.0.apk',
     code: 'https://github.com/Gurizzo/GPS-Uruguay',
   },
   {
@@ -83,7 +96,7 @@ export const projects = [
     kind: 'android',
     demo: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Sudoku-gatitos/main/docs/demo.gif',
-    apk: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/download/v1.0.0/SudokuGatitos-1.0.0-release.apk',
+    download: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/download/v1.0.0/SudokuGatitos-1.0.0-release.apk',
     code: 'https://github.com/Gurizzo/Sudoku-gatitos',
   },
   {
@@ -95,7 +108,7 @@ export const projects = [
     kind: 'android',
     demo: 'https://github.com/Gurizzo/Reporte-basura/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Reporte-basura/main/docs/demo.gif',
-    apk: 'https://github.com/Gurizzo/Reporte-basura/releases/download/v1.1-demo/reporte-basura-demo-1.1.apk',
+    download: 'https://github.com/Gurizzo/Reporte-basura/releases/download/v1.1-demo/reporte-basura-demo-1.1.apk',
     code: 'https://github.com/Gurizzo/Reporte-basura',
   },
   {
