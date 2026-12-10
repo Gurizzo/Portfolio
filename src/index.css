@@ -229,6 +229,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags li { font-size: 18px; background: var(--bg-2); border: 2px solid var(--dim); padding: 0 .5rem; }
 .cartridge-actions { display: flex; gap: .8rem; }
+.cartridge-legacy { margin-top: -.2rem; } /* la tarjeta ya separa con gap: 1rem; así queda a .8rem, igual que entre botones */
 
 .btn {
   font-family: var(--pixel); font-size: 11px;
@@ -318,6 +319,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 }
 .loading { position: absolute; font-family: var(--pixel); font-size: 12px; color: var(--yellow); }
 .cabinet-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+.cabinet-versiones { display: flex; gap: .7rem; justify-content: center; }
 .cabinet-hint { text-align: center; font-family: var(--pixel); font-size: 8px; color: var(--dim); }
 
 /* ---------- Stats: evidencia ---------- */

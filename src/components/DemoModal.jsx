@@ -4,6 +4,19 @@ import { beep } from '../sound.js'
 
 export default function DemoModal({ project: p, onClose }) {
   const [loaded, setLoaded] = useState(false)
+  // Las apps viejas tienen dos demos: la original (sin IA) y la actual (con IA).
+  const tieneComparacion = Boolean(p.gifSinIa)
+  const [sinIa, setSinIa] = useState(false)
+  const version = sinIa
+    ? { gif: p.gifSinIa, demo: p.demoSinIa, download: p.downloadSinIa, code: p.legacy || p.code }
+    : { gif: p.gif, demo: p.demo, download: p.download, code: p.code }
+
+  const elegirVersion = (valor) => {
+    if (valor === sinIa) return
+    beep('select')
+    setLoaded(false)
+    setSinIa(valor)
+  }
   const closeBtn = useRef(null)
 
   useEffect(() => {
@@ -33,26 +46,46 @@ export default function DemoModal({ project: p, onClose }) {
           </button>
         </div>
 
+        {tieneComparacion && (
+          <div className="cabinet-versiones" role="group" aria-label="Versión de la demo">
+            <button
+              className={`btn${sinIa ? ' btn-primary' : ''}`}
+              aria-pressed={sinIa}
+              onClick={() => elegirVersion(true)}
+            >
+              SIN IA
+            </button>
+            <button
+              className={`btn${sinIa ? '' : ' btn-primary'}`}
+              aria-pressed={!sinIa}
+              onClick={() => elegirVersion(false)}
+            >
+              CON IA
+            </button>
+          </div>
+        )}
+
         <div className="cabinet-screen">
           {!loaded && <span className="loading blink">LOADING...</span>}
           <img
-            src={p.gif}
-            alt={`Demo animada de ${p.title}`}
+            key={version.gif}
+            src={version.gif}
+            alt={`Demo animada de ${p.title}${tieneComparacion ? (sinIa ? ' (sin IA)' : ' (con IA)') : ''}`}
             onLoad={() => setLoaded(true)}
             style={{ opacity: loaded ? 1 : 0 }}
           />
         </div>
 
         <div className="cabinet-actions">
-          {p.download && (
-            <a className="btn btn-primary" href={p.download} onClick={() => beep('coin')}>
+          {version.download && (
+            <a className="btn btn-primary" href={version.download} onClick={() => beep('coin')}>
               ⬇ DESCARGAR {p.downloadLabel || 'APK'}
             </a>
           )}
-          <a className="btn" href={p.demo} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
+          <a className="btn" href={version.demo} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
             VER RELEASE
           </a>
-          <a className="btn" href={p.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
+          <a className="btn" href={version.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
             {'</>'} CODE
           </a>
         </div>

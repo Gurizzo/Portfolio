@@ -61,6 +61,11 @@ export const trophies = [
 //   gif:  GIF de la demo; si está, PLAY abre el visor arcade dentro del portfolio.
 //   download: descarga directa (APK, ZIP…). downloadLabel: texto del botón (por defecto 'APK').
 //   kind: 'android' | 'windows' | 'web' → etiqueta de la tarjeta.
+//   legacy: rama con el código original, escrito sin IA (apps anteriores a 2026).
+//           Si está, la tarjeta muestra el botón «CÓDIGO ORIGINAL (SIN IA)».
+//   gifSinIa: GIF de la versión original, sin IA. Si está, el visor de PLAY deja elegir
+//             «SIN IA» / «CON IA»; en «SIN IA» usa demoSinIa (página del Release sin IA),
+//             downloadSinIa (descarga de esa versión) y legacy como código.
 export const projects = [
   {
     title: 'LIBERADOR ONEDRIVE',
@@ -117,8 +122,16 @@ export const projects = [
     tech: ['C#', 'XML', 'XPath'],
     difficulty: 3,
     color: 'cyan',
-    demo: '',
+    kind: 'windows',
+    demo: 'https://github.com/Gurizzo/Quita-nodos-3000/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/Quita-nodos-3000/master/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/Quita-nodos-3000/releases/download/v1.0.0/QuitaNodos3000-v1.0.0.zip',
+    downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/Quita-nodos-3000',
+    legacy: 'https://github.com/Gurizzo/Quita-nodos-3000/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/Quita-nodos-3000/master/docs/demo-sin-ia.gif',
+    downloadSinIa: 'https://github.com/Gurizzo/Quita-nodos-3000/releases/download/sin-ia/QuitaNodos3000-sin-ia.zip',
   },
   {
     title: 'UNIR PDFS DRIVE',
@@ -132,6 +145,26 @@ export const projects = [
     download: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/download/v1.0.1/UnirPdfsDrive-v1.0.1.zip',
     downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/Unir-PDFs-Drive',
+    legacy: 'https://github.com/Gurizzo/Unir-PDFs-Drive/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/Unir-PDFs-Drive/master/docs/demo-sin-ia.gif',
+    downloadSinIa: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/download/sin-ia/UnirPdfsDrive-sin-ia.zip',
+  },
+  {
+    title: 'PORTLOG',
+    description: 'Proyecto obligatorio de Programación 3 de la ORT (2020): gestión de importaciones y depósito para una empresa portuaria.',
+    tech: ['ASP.NET MVC', 'WCF', 'SQL Server'],
+    difficulty: 3,
+    color: 'green',
+    demo: 'https://github.com/Gurizzo/PortLog/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/PortLog/master/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/PortLog/releases/download/v1.0.0/PortLog-con-ia.zip',
+    downloadLabel: 'ZIP',
+    code: 'https://github.com/Gurizzo/PortLog',
+    legacy: 'https://github.com/Gurizzo/PortLog/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/PortLog/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/PortLog/master/docs/demo-sin-ia.gif',
+    downloadSinIa: 'https://github.com/Gurizzo/PortLog/releases/download/sin-ia/PortLog-sin-ia.zip',
   },
   {
     title: 'PORTLOG V2',
@@ -139,8 +172,15 @@ export const projects = [
     tech: ['ASP.NET', 'C#', 'Entity Framework'],
     difficulty: 3,
     color: 'yellow',
-    demo: '',
+    demo: 'https://github.com/Gurizzo/PortLogV2/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/PortLogV2/master/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/PortLogV2/releases/download/v1.0.0/PortLogV2-con-ia.zip',
+    downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/PortLogV2',
+    legacy: 'https://github.com/Gurizzo/PortLogV2/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/PortLogV2/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/PortLogV2/master/docs/demo-sin-ia.gif',
+    downloadSinIa: 'https://github.com/Gurizzo/PortLogV2/releases/download/sin-ia/PortLogV2-sin-ia.zip',
   },
   {
     title: 'WEATHER APP',
@@ -148,8 +188,28 @@ export const projects = [
     tech: ['React', 'JavaScript', 'CSS'],
     difficulty: 2,
     color: 'green',
-    demo: '',
+    demo: 'https://github.com/Gurizzo/Weather_App/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/Weather_App/master/docs/demo.gif',
     code: 'https://github.com/Gurizzo/Weather_App',
+    legacy: 'https://github.com/Gurizzo/Weather_App/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/Weather_App/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/Weather_App/master/docs/demo-sin-ia.gif',
+  },
+  {
+    title: 'TIENDA',
+    description: 'Tienda online hecha en un taller de front end (2020): login, catálogo con buscador y carrito de compras.',
+    tech: ['React', 'React Router', 'React Bootstrap'],
+    difficulty: 2,
+    color: 'cyan',
+    demo: 'https://github.com/Gurizzo/Tienda/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/Tienda/master/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/Tienda/releases/download/v1.0.0/tienda-v1.0.0-build.zip',
+    downloadLabel: 'ZIP',
+    code: 'https://github.com/Gurizzo/Tienda',
+    legacy: 'https://github.com/Gurizzo/Tienda/tree/codigo-sin-ia-legacy',
+    demoSinIa: 'https://github.com/Gurizzo/Tienda/releases/tag/sin-ia',
+    gifSinIa: 'https://raw.githubusercontent.com/Gurizzo/Tienda/master/docs/demo-sin-ia.gif',
+    downloadSinIa: 'https://github.com/Gurizzo/Tienda/releases/download/sin-ia/tienda-sin-ia-build.zip',
   },
 ]
 
