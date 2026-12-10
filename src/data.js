@@ -129,7 +129,7 @@ export const projects = [
     kind: 'windows',
     demo: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Unir-PDFs-Drive/master/docs/demo.gif',
-    download: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/download/v1.0.0/UnirPdfsDrive-v1.0.0.zip',
+    download: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/download/v1.0.1/UnirPdfsDrive-v1.0.1.zip',
     downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/Unir-PDFs-Drive',
   },
