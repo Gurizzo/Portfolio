@@ -61,6 +61,8 @@ export const trophies = [
 //   gif:  GIF de la demo; si está, PLAY abre el visor arcade dentro del portfolio.
 //   download: descarga directa (APK, ZIP…). downloadLabel: texto del botón (por defecto 'APK').
 //   kind: 'android' | 'windows' | 'web' → etiqueta de la tarjeta.
+//   legacy: rama con el código original, escrito sin IA (apps anteriores a 2026).
+//           Si está, la tarjeta muestra el botón «CÓDIGO ORIGINAL (SIN IA)».
 export const projects = [
   {
     title: 'LIBERADOR ONEDRIVE',
@@ -119,6 +121,7 @@ export const projects = [
     color: 'cyan',
     demo: '',
     code: 'https://github.com/Gurizzo/Quita-nodos-3000',
+    legacy: 'https://github.com/Gurizzo/Quita-nodos-3000/tree/codigo-sin-ia-legacy',
   },
   {
     title: 'UNIR PDFS DRIVE',
@@ -132,6 +135,17 @@ export const projects = [
     download: 'https://github.com/Gurizzo/Unir-PDFs-Drive/releases/download/v1.0.1/UnirPdfsDrive-v1.0.1.zip',
     downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/Unir-PDFs-Drive',
+    legacy: 'https://github.com/Gurizzo/Unir-PDFs-Drive/tree/codigo-sin-ia-legacy',
+  },
+  {
+    title: 'PORTLOG',
+    description: 'Proyecto obligatorio de Programación 3 de la ORT (2020): gestión de importaciones y depósito para una empresa portuaria.',
+    tech: ['ASP.NET MVC', 'WCF', 'SQL Server'],
+    difficulty: 3,
+    color: 'green',
+    demo: '',
+    code: 'https://github.com/Gurizzo/PortLog',
+    legacy: 'https://github.com/Gurizzo/PortLog/tree/codigo-sin-ia-legacy',
   },
   {
     title: 'PORTLOG V2',
@@ -141,6 +155,7 @@ export const projects = [
     color: 'yellow',
     demo: '',
     code: 'https://github.com/Gurizzo/PortLogV2',
+    legacy: 'https://github.com/Gurizzo/PortLogV2/tree/codigo-sin-ia-legacy',
   },
   {
     title: 'WEATHER APP',
@@ -150,6 +165,17 @@ export const projects = [
     color: 'green',
     demo: '',
     code: 'https://github.com/Gurizzo/Weather_App',
+    legacy: 'https://github.com/Gurizzo/Weather_App/tree/codigo-sin-ia-legacy',
+  },
+  {
+    title: 'TIENDA',
+    description: 'Tienda online hecha en un taller de front end (2020): login, catálogo con buscador y carrito de compras.',
+    tech: ['React', 'React Router', 'React Bootstrap'],
+    difficulty: 2,
+    color: 'cyan',
+    demo: '',
+    code: 'https://github.com/Gurizzo/Tienda',
+    legacy: 'https://github.com/Gurizzo/Tienda/tree/codigo-sin-ia-legacy',
   },
 ]
 

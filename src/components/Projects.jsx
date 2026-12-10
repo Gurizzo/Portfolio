@@ -54,6 +54,20 @@ export default function Projects({ onPlay }) {
                 </a>
               )}
             </div>
+            {p.legacy && (
+              <div className="cartridge-actions cartridge-legacy">
+                <a
+                  className="btn"
+                  href={p.legacy}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Rama con el código tal como lo escribí, antes de usar IA"
+                  onClick={() => beep('select')}
+                >
+                  {'CÓDIGO ORIGINAL (SIN IA)'}
+                </a>
+              </div>
+            )}
           </article>
         ))}
       </div>
