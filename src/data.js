@@ -71,6 +71,19 @@ export const trophies = [
 //             downloadSinIa (descarga de esa versión) y legacy como código.
 export const projects = [
   {
+    title: 'CFE GATEWAY',
+    description: 'Servicio intermedio de facturación electrónica de Uruguay (CFE de la DGI), simulado y sin validez fiscal: recibe comprobantes por API o carpetas, genera el XML, lo valida contra el XSD, lo firma y arma el PDF con QR.',
+    tech: ['C#', 'ASP.NET Core', 'WPF', '.NET 10'],
+    difficulty: 5,
+    color: 'yellow',
+    kind: 'windows',
+    demo: 'https://github.com/Gurizzo/CFE-Gateway/releases/latest',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/CFE-Gateway/main/docs/demo.gif',
+    download: 'https://github.com/Gurizzo/CFE-Gateway/releases/download/v1.0.0/CFE-Gateway-v1.0.0-win-x64.zip',
+    downloadLabel: 'ZIP',
+    code: 'https://github.com/Gurizzo/CFE-Gateway',
+  },
+  {
     title: 'LIBERADOR ONEDRIVE',
     description: 'App de escritorio y servicio de Windows que mueven automáticamente los clips y capturas de Xbox fuera de OneDrive para liberar espacio. Incluye modo demo.',
     tech: ['C#', 'WPF', '.NET 10'],
