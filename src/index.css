@@ -372,3 +372,107 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .pad-a { margin-bottom: 1.4rem; }
 .pad-btn:active { transform: translateY(5px); box-shadow: 0 0 0 #8a0f72, 0 0 14px var(--pink); }
 @keyframes pad-in { from { transform: translateY(120%); } to { transform: none; } }
+
+/* ---------- Temas por fiestas (ver src/fiestas.js) ----------
+   App pone data-tema en <html>. Cada tema cambia las variables de color de :root;
+   las partículas se dibujan en el canvas de Starfield (src/particulas.js). */
+[data-tema='navidad'] {
+  --bg: #02140b; --bg-2: #0b2e1c;
+  --cyan: #ff4d4d; --pink: #2bff6a; --yellow: #ffd84d; --green: #9dffc4;
+  --dim: #7fa892;
+}
+[data-tema='halloween'] {
+  --bg: #12041f; --bg-2: #2c0b40;
+  --cyan: #ff8c1a; --pink: #b04dff; --yellow: #ffb84d; --green: #9dff3b;
+  --dim: #8f72ad;
+}
+[data-tema='carnaval'] {
+  --bg: #0a0a2a; --bg-2: #1d0b45;
+  --cyan: #26c6ff; --pink: #ff3d7f; --yellow: #ffcc00; --green: #00e676;
+  --dim: #8a80b8;
+}
+[data-tema='pascuas'] {
+  --bg: #170d30; --bg-2: #2d1b52;
+  --cyan: #8ee6ff; --pink: #ff9ad5; --yellow: #fff38a; --green: #a5ff9a;
+  --dim: #9a8cc4;
+}
+[data-tema='dia-del-gato'] {
+  --bg: #120d1c; --bg-2: #2a1f36;
+  --cyan: #ffb347; --pink: #ff8fc7; --yellow: #ffe08a; --green: #7dffb2;
+  --dim: #9a8aa8;
+}
+[data-tema='nostalgia'] {
+  --bg: #1a0033; --bg-2: #44105c;
+  --cyan: #00ffd5; --pink: #ff3ea5; --yellow: #ffa53a; --green: #c6ff00;
+  --dim: #a07ab8;
+}
+
+/* Navidad: guirnalda de luces colgada del HUD y arriba de la pantalla de inicio. */
+[data-tema='navidad'] .hud::after,
+[data-tema='navidad'] .start-screen::before {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 10px, #ff3b3b 0 4px, transparent 5px) 0 0 / 96px 16px repeat-x,
+    radial-gradient(circle at 12px 10px, #39ff6a 0 4px, transparent 5px) 24px 0 / 96px 16px repeat-x,
+    radial-gradient(circle at 12px 10px, #ffd84d 0 4px, transparent 5px) 48px 0 / 96px 16px repeat-x,
+    radial-gradient(circle at 12px 10px, #4dc3ff 0 4px, transparent 5px) 72px 0 / 96px 16px repeat-x,
+    linear-gradient(#1f7a3d, #1f7a3d) 0 4px / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, .45));
+  animation: guirnalda 1.6s steps(1) infinite;
+}
+[data-tema='navidad'] .hud::after { top: calc(100% + 4px); }
+[data-tema='navidad'] .start-screen::before { top: 0; }
+@keyframes guirnalda {
+  50% { background-position: 24px 0, 48px 0, 72px 0, 0 0, 0 4px; }
+}
+
+/* Noche de la Nostalgia: bola de disco que gira (las luces están en el canvas). */
+.bola-disco {
+  position: fixed; top: 90px; right: 20px; z-index: 0;
+  width: 56px; height: 56px; border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95) 0 5%, transparent 22%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .4) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .4) 0 1px, transparent 1px 7px),
+    linear-gradient(135deg, #f0eaff, #9a8fc0 55%, #463a66);
+  box-shadow: 0 0 18px rgba(0, 255, 213, .6), 0 0 40px rgba(255, 62, 165, .45);
+  animation: bola-disco 2.4s linear infinite;
+}
+.bola-disco::before {
+  content: '';
+  position: absolute; left: 50%; bottom: 100%;
+  width: 2px; height: 90px; transform: translateX(-50%);
+  background: var(--dim);
+}
+@keyframes bola-disco {
+  to { background-position: 0 0, 0 0, 28px 0, 0 0; }
+}
+[data-tema='nostalgia'] .title { text-shadow: 0 0 8px var(--pink), 0 0 22px var(--cyan); }
+
+/* Turismo: huevos de Pascua escondidos en una esquina de cada sección. */
+[data-tema='pascuas'] main section[id] { position: relative; }
+.huevo {
+  position: absolute; z-index: 2;
+  width: 26px; height: 34px;
+  border: 2px solid var(--bg);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, .35);
+  animation: huevo 2.6s ease-in-out infinite;
+}
+.huevo:hover, .huevo:focus-visible { transform: scale(1.2); outline: 2px solid var(--white); }
+.huevo-arriba-derecha   { top: 1.2rem; right: .6rem; }
+.huevo-arriba-izquierda { top: 1.2rem; left: .6rem; }
+.huevo-abajo-derecha    { bottom: .6rem; right: .6rem; }
+.huevo-abajo-izquierda  { bottom: .6rem; left: .6rem; }
+.huevo-rosa     { background: repeating-linear-gradient(170deg, #ff9ad5 0 7px, #fff 7px 10px, #ff6fbf 10px 15px); }
+.huevo-celeste  { background: repeating-linear-gradient(170deg, #8ee6ff 0 7px, #fff 7px 10px, #4dc3ff 10px 15px); }
+.huevo-amarillo { background: repeating-linear-gradient(170deg, #fff38a 0 7px, #ff9ad5 7px 10px, #ffd84d 10px 15px); }
+.huevo-verde    { background: repeating-linear-gradient(170deg, #a5ff9a 0 7px, #fff 7px 10px, #5fe07a 10px 15px); }
+.huevo-lila     { background: repeating-linear-gradient(170deg, #d3b3ff 0 7px, #fff38a 7px 10px, #a97cff 10px 15px); }
+@keyframes huevo {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 8deg; }
+}
