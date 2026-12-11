@@ -8,6 +8,9 @@ export const player = {
   location: 'Montevideo, Uruguay',
   bio: 'Back End Developer en Equifax y Analista Programador por la Universidad ORT Uruguay. Trabajo con C#/.NET y SQL, hago frontends en React, apps Android en Kotlin, y estoy certificado en IA por Google.',
   avatar: '👾',
+  // Foto en pixel art (60×60, fondo transparente) que reemplaza al emoji; está en public/.
+  fotoPixelArt: 'avatar-jugador.png',
+  fotoAlt: 'Gustavo Rizzo en pixel art',
   email: 'gustavodanielrizzocolman@gmail.com',
   socials: [
     { label: 'LINKEDIN', url: 'https://www.linkedin.com/in/grizzouy/' },
