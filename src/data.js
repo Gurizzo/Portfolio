@@ -3,10 +3,10 @@
 export const player = {
   name: 'GUSTAVO RIZZO',
   tag: 'P1',
-  role: 'Back End Developer',
+  role: 'Full Stack Developer',
   level: new Date().getFullYear() - 2020, // años como developer (desde oct. 2020)
   location: 'Montevideo, Uruguay',
-  bio: 'Back End Developer en Equifax y Analista Programador por la Universidad ORT Uruguay. Trabajo con C#/.NET y SQL, hago frontends en React, apps Android en Kotlin, y estoy certificado en IA por Google.',
+  bio: 'Full Stack Developer en Equifax y Analista Programador por la Universidad ORT Uruguay. Trabajo con C#/.NET y SQL, hago frontends en React, apps Android en Kotlin, y estoy certificado en IA por Google.',
   avatar: '👾',
   // Foto en pixel art (60×60, fondo transparente) que reemplaza al emoji; está en public/.
   fotoPixelArt: 'avatar-jugador.png',
@@ -230,8 +230,8 @@ export const projects = [
 ]
 
 export const highScores = [
-  { rank: '1ST', score: '2022 – HOY', name: 'EQUIFAX', role: 'Back End Developer' },
-  { rank: '2ND', score: '2020 – 2022', name: 'GOSOCKET', role: 'Full-stack Developer' },
+  { rank: '1ST', score: '2022 – HOY', name: 'EQUIFAX', role: 'Full Stack Developer' },
+  { rank: '2ND', score: '2020 – 2022', name: 'GOSOCKET', role: 'Full Stack Developer' },
   { rank: '3RD', score: '2018 – 2022', name: 'UNIVERSIDAD ORT', role: 'Analista Programador' },
   { rank: '4TH', score: '2017', name: 'GENEXUS', role: 'Analista GeneXus for Students' },
 ]
