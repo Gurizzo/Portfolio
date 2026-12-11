@@ -8,7 +8,19 @@ export default function PlayerSelect() {
       </h2>
       <div className="player-card pixel-border">
         <div className="avatar-frame">
-          <div className="avatar">{player.avatar}</div>
+          {player.fotoPixelArt ? (
+            <div className="avatar avatar-con-foto">
+              <img
+                className="avatar-foto"
+                src={`${import.meta.env.BASE_URL}${player.fotoPixelArt}`}
+                alt={player.fotoAlt}
+                width="180"
+                height="180"
+              />
+            </div>
+          ) : (
+            <div className="avatar">{player.avatar}</div>
+          )}
           <span className="selected blink">▶ SELECTED</span>
         </div>
         <div className="player-info">
