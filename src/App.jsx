@@ -9,14 +9,23 @@ import Trophies from './components/Trophies.jsx'
 import Contact from './components/Contact.jsx'
 import Starfield from './components/Starfield.jsx'
 import KonamiPad from './components/KonamiPad.jsx'
+import HuevosDePascua from './components/HuevosDePascua.jsx'
+import BolaDeDisco from './components/BolaDeDisco.jsx'
 import { beep } from './sound.js'
 import { useKonami } from './konami.js'
+import { elegirTema } from './fiestas.js'
 
 export default function App() {
   const [started, setStarted] = useState(false)
   const [score, setScore] = useState(0)
   const [coins, setCoins] = useState(0)
   const [godMode, setGodMode] = useState(false)
+  // Tema por fiestas según la fecha de Montevideo, o el que pida ?tema=
+  const [tema] = useState(() => elegirTema(window.location.search))
+
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+  }, [tema])
 
   const addScore = (n) => setScore((s) => s + n)
 
@@ -53,7 +62,8 @@ export default function App() {
 
   return (
     <div className={`crt ${godMode ? 'god-mode' : ''}`}>
-      <Starfield />
+      <Starfield tema={tema} />
+      {tema === 'nostalgia' && <BolaDeDisco />}
       {!started ? (
         <StartScreen onStart={start} />
       ) : (
@@ -72,6 +82,7 @@ export default function App() {
           </footer>
         </>
       )}
+      {started && tema === 'pascuas' && <HuevosDePascua onEncontrar={addScore} />}
       {padVisible && <KonamiPad onPress={press} />}
     </div>
   )
