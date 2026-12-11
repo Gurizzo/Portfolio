@@ -89,7 +89,7 @@ export const projects = [
     kind: 'windows',
     demo: 'https://github.com/Gurizzo/Vigia-gatuno/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Vigia-gatuno/main/docs/demo.gif',
-    download: 'https://github.com/Gurizzo/Vigia-gatuno/releases/download/v1.0.0/VigiaGatuno-v1.0.0-win64.zip',
+    download: 'https://github.com/Gurizzo/Vigia-gatuno/releases/download/v1.1.0/VigiaGatuno-v1.1.0-win64.zip',
     downloadLabel: 'ZIP',
     code: 'https://github.com/Gurizzo/Vigia-gatuno',
   },
