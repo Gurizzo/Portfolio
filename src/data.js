@@ -82,8 +82,8 @@ export const projects = [
   },
   {
     title: 'VIGIA GATUNO',
-    description: 'App de escritorio que mira una cámara IP de la red local, detecta al gato con YOLOX y avisa por Telegram con foto cuando cruza el portón. Incluye modo demo con cámara simulada.',
-    tech: ['Python', 'OpenCV', 'YOLOX', 'Telegram'],
+    description: 'App de escritorio que vigila varias cámaras IP de la red local (las encuentra sola con ONVIF), las muestra en vivo en mosaico, detecta al gato con YOLOX y avisa por Telegram con foto y la cámara que lo vio. Incluye modo demo.',
+    tech: ['Python', 'OpenCV', 'YOLOX', 'ONVIF', 'Telegram'],
     difficulty: 4,
     color: 'pink',
     kind: 'windows',
