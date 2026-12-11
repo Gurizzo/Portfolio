@@ -231,7 +231,7 @@ export const projects = [
 
 export const highScores = [
   { rank: '1ST', score: '2022 – HOY', name: 'EQUIFAX', role: 'Full Stack Developer' },
-  { rank: '2ND', score: '2020 – 2022', name: 'GOSOCKET', role: 'Full-stack Developer' },
+  { rank: '2ND', score: '2020 – 2022', name: 'GOSOCKET', role: 'Full Stack Developer' },
   { rank: '3RD', score: '2018 – 2022', name: 'UNIVERSIDAD ORT', role: 'Analista Programador' },
   { rank: '4TH', score: '2017', name: 'GENEXUS', role: 'Analista GeneXus for Students' },
 ]
