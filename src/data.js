@@ -107,14 +107,14 @@ export const projects = [
   },
   {
     title: 'SUDOKU GATITOS',
-    description: 'Sudoku para Android sin anuncios que se juega con 9 gatitos: 4 dificultades, tableros con solución única, vidas, notas, pistas y ronroneos.',
+    description: 'Sudoku para Android sin anuncios con 9 gatitos: 4 dificultades, solución única, vidas, notas y pistas. Cambia de tema solo en las fiestas de Uruguay: Navidad, Halloween, Carnaval, Turismo, Día del Gato y Nostalgia.',
     tech: ['Kotlin', 'Android', 'Juego'],
     difficulty: 3,
     color: 'pink',
     kind: 'android',
     demo: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Sudoku-gatitos/main/docs/demo.gif',
-    download: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/download/v1.0.0/SudokuGatitos-1.0.0-release.apk',
+    download: 'https://github.com/Gurizzo/Sudoku-gatitos/releases/download/v1.1.0/SudokuGatitos-1.1.0-release.apk',
     code: 'https://github.com/Gurizzo/Sudoku-gatitos',
   },
   {
