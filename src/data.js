@@ -27,8 +27,8 @@ export const stats = [
   { name: 'KOTLIN / ANDROID', value: 75, color: 'pink', note: '3 apps publicadas en 2026' },
   { name: 'HTML / CSS', value: 75, color: 'cyan', note: '12 repos' },
   { name: 'JAVA / SPRING BOOT', value: 60, color: 'green', note: '4 repos' },
-  { name: 'IA GENERATIVA', value: 60, color: 'pink', note: 'Google AI Professional' },
-  { name: 'PYTHON', value: 45, color: 'yellow', note: 'Coursera · scripts de mapas en GPS-Uruguay' },
+  { name: 'IA GENERATIVA', value: 60, color: 'pink', note: 'Google AI Professional · mod de Claude Code' },
+  { name: 'PYTHON', value: 45, color: 'yellow', note: 'Vigía gatuno · Coursera · scripts de mapas' },
 ]
 
 export const powerUps = [
@@ -63,13 +63,29 @@ export const trophies = [
 //   demo: URL de la demo (web o página del Release). Vacío → el botón lleva al repo.
 //   gif:  GIF de la demo; si está, PLAY abre el visor arcade dentro del portfolio.
 //   download: descarga directa (APK, ZIP…). downloadLabel: texto del botón (por defecto 'APK').
-//   kind: 'android' | 'windows' | 'web' → etiqueta de la tarjeta.
+//   kind: 'android' | 'windows' | 'web' | 'plugin' → etiqueta de la tarjeta.
+//   etiquetaDemo: texto del botón que abre demo en el visor (por defecto 'VER RELEASE').
+//   instalar: comando de instalación; si está, el visor de PLAY lo muestra con un botón COPIAR
+//             (para apps sin descarga, como los plugins).
 //   legacy: rama con el código original, escrito sin IA (apps anteriores a 2026).
 //           Si está, la tarjeta muestra el botón «CÓDIGO ORIGINAL (SIN IA)».
 //   gifSinIa: GIF de la versión original, sin IA. Si está, el visor de PLAY deja elegir
 //             «SIN IA» / «CON IA»; en «SIN IA» usa demoSinIa (página del Release sin IA),
 //             downloadSinIa (descarga de esa versión) y legacy como código.
 export const projects = [
+  {
+    title: 'CONSEJO DE AGENTES',
+    description: 'Mod para Claude Code: un panel naranja y negro al costado del chat con un cuadrante por cada sesión de IA que coordina la principal: quién trabaja, quién espera, quién te necesita y qué PR está listo. Incluye modo demo.',
+    tech: ['TypeScript', 'Claude Code', 'HTML', 'Plugin'],
+    difficulty: 3,
+    color: 'pink',
+    kind: 'plugin',
+    demo: 'https://github.com/Gurizzo/consejo-agentes#readme',
+    etiquetaDemo: 'VER README',
+    gif: 'https://raw.githubusercontent.com/Gurizzo/consejo-agentes/main/docs/demo.gif',
+    instalar: 'claude plugin install consejo-agentes --marketplace Gurizzo/consejo-agentes',
+    code: 'https://github.com/Gurizzo/consejo-agentes',
+  },
   {
     title: 'CFE GATEWAY',
     description: 'Servicio intermedio de facturación electrónica de Uruguay (CFE de la DGI), simulado y sin validez fiscal: recibe comprobantes por API o carpetas, genera el XML, lo valida contra el XSD, lo firma y arma el PDF con QR.',
@@ -98,15 +114,15 @@ export const projects = [
   },
   {
     title: 'VIGIA GATUNO',
-    description: 'App de escritorio que vigila varias cámaras IP de la red local (las encuentra sola con ONVIF), las muestra en vivo en mosaico, detecta al gato con YOLOX y avisa por Telegram con foto y la cámara que lo vio. Incluye modo demo.',
-    tech: ['Python', 'OpenCV', 'YOLOX', 'ONVIF', 'Telegram'],
+    description: 'App de escritorio que vigila varias cámaras IP de la red local (las encuentra sola con ONVIF), detecta al gato con YOLOX y avisa por Telegram con foto. Suma alarma de personas cuando la casa queda sola (por cámara y horario) y aviso al llegar en auto. Incluye modo demo.',
+    tech: ['Python', 'OpenCV', 'YOLOX-M', 'ONVIF', 'Telegram', 'Inno Setup'],
     difficulty: 4,
     color: 'pink',
     kind: 'windows',
     demo: 'https://github.com/Gurizzo/Vigia-gatuno/releases/latest',
     gif: 'https://raw.githubusercontent.com/Gurizzo/Vigia-gatuno/main/docs/demo.gif',
-    download: 'https://github.com/Gurizzo/Vigia-gatuno/releases/download/v1.1.0/VigiaGatuno-v1.1.0-win64.zip',
-    downloadLabel: 'ZIP',
+    download: 'https://github.com/Gurizzo/Vigia-gatuno/releases/download/v1.3.0/VigiaGatuno-v1.3.0-setup.exe',
+    downloadLabel: 'INSTALADOR',
     code: 'https://github.com/Gurizzo/Vigia-gatuno',
   },
   {

@@ -342,6 +342,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 }
 .loading { position: absolute; font-family: var(--pixel); font-size: 12px; color: var(--yellow); }
 .cabinet-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+.cabinet-instalar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; justify-content: center; }
+.cabinet-instalar code { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; background: var(--bg-2); border: 2px solid var(--dim); padding: .4rem .6rem; font-size: 18px; color: var(--green); }
 .cabinet-versiones { display: flex; gap: .7rem; justify-content: center; }
 .cabinet-hint { text-align: center; font-family: var(--pixel); font-size: 8px; color: var(--dim); }
 
