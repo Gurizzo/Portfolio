@@ -18,6 +18,25 @@ export default function DemoModal({ project: p, onClose }) {
     setSinIa(valor)
   }
   const closeBtn = useRef(null)
+  const comandoInstalar = useRef(null)
+  // '' = sin tocar, 'copiado' = ya está en el portapapeles, 'seleccionado' = quedó marcado para Ctrl+C.
+  const [estadoCopia, setEstadoCopia] = useState('')
+
+  const copiarInstalacion = async () => {
+    beep('coin')
+    try {
+      await navigator.clipboard.writeText(p.instalar)
+      setEstadoCopia('copiado')
+    } catch {
+      // Sin permiso de portapapeles: se selecciona el comando para copiarlo con Ctrl+C.
+      const seleccion = window.getSelection()
+      const rango = document.createRange()
+      rango.selectNodeContents(comandoInstalar.current)
+      seleccion.removeAllRanges()
+      seleccion.addRange(rango)
+      setEstadoCopia('seleccionado')
+    }
+  }
 
   useEffect(() => {
     closeBtn.current?.focus()
@@ -76,6 +95,15 @@ export default function DemoModal({ project: p, onClose }) {
           />
         </div>
 
+        {p.instalar && !sinIa && (
+          <div className="cabinet-instalar">
+            <code ref={comandoInstalar}>{p.instalar}</code>
+            <button className="btn btn-primary" onClick={copiarInstalacion}>
+              {{ copiado: '✓ COPIADO', seleccionado: 'CTRL+C' }[estadoCopia] || 'COPIAR'}
+            </button>
+          </div>
+        )}
+
         <div className="cabinet-actions">
           {version.download && (
             <a className="btn btn-primary" href={version.download} onClick={() => beep('coin')}>
@@ -83,7 +111,7 @@ export default function DemoModal({ project: p, onClose }) {
             </a>
           )}
           <a className="btn" href={version.demo} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
-            VER RELEASE
+            {p.etiquetaDemo || 'VER RELEASE'}
           </a>
           <a className="btn" href={version.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
             {'</>'} CODE
