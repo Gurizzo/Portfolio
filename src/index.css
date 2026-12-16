@@ -252,6 +252,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags li { font-size: 18px; background: var(--bg-2); border: 2px solid var(--dim); padding: 0 .5rem; }
 .cartridge-actions { display: flex; gap: .8rem; }
+.btn-contacto { white-space: nowrap; } /* «✉ CONTACTO» en un solo renglón, al lado de ▶ PLAY */
 .cartridge-legacy { margin-top: -.2rem; } /* la tarjeta ya separa con gap: 1rem; así queda a .8rem, igual que entre botones */
 
 .btn {
@@ -306,6 +307,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
   color: var(--bg);
   padding: .35rem .5rem;
 }
+.badge-privado { background: var(--pink); box-shadow: 0 0 10px var(--pink); margin-top: -.5rem; } /* pegada a la etiqueta del tipo */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center;

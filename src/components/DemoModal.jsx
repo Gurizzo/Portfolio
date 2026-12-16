@@ -113,9 +113,15 @@ export default function DemoModal({ project: p, onClose }) {
           <a className="btn" href={version.demo} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
             {p.etiquetaDemo || 'VER RELEASE'}
           </a>
-          <a className="btn" href={version.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
-            {'</>'} CODE
-          </a>
+          {version.code ? (
+            <a className="btn" href={version.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
+              {'</>'} CODE
+            </a>
+          ) : p.contacto && (
+            <a className="btn btn-contacto" href={p.contacto} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
+              ✉ CONTACTO
+            </a>
+          )}
         </div>
         <p className="cabinet-hint">ESC PARA SALIR</p>
       </div>

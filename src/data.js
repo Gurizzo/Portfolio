@@ -72,7 +72,22 @@ export const trophies = [
 //   gifSinIa: GIF de la versión original, sin IA. Si está, el visor de PLAY deja elegir
 //             «SIN IA» / «CON IA»; en «SIN IA» usa demoSinIa (página del Release sin IA),
 //             downloadSinIa (descarga de esa versión) y legacy como código.
+//   privado: true → etiqueta «🔒 CÓDIGO PRIVADO» (producto con código cerrado, sin `code`).
+//   contacto: URL de contacto; sin `code`, reemplaza el botón CODE por «✉ CONTACTO».
 export const projects = [
+  {
+    title: 'CFE INTERCAMBIO',
+    description: 'Módulo listo para enchufar a cualquier sistema de facturación: implementa el estándar de DGI para intercambiar CFE entre empresas (SOAP + WS-Security), valida todo lo que recibe y lo entrega por API o carpeta. Se vende por separado; el código es privado.',
+    tech: ['C#', 'ASP.NET Core', '.NET 10', 'SOAP', 'DGI'],
+    difficulty: 5,
+    color: 'yellow',
+    kind: 'windows',
+    privado: true,
+    demo: '/Portfolio/cfe-intercambio/presentacion.pdf',
+    etiquetaDemo: 'VER PRESENTACIÓN',
+    gif: '/Portfolio/cfe-intercambio/demo.gif',
+    contacto: 'https://www.linkedin.com/in/grizzouy/',
+  },
   {
     title: 'CONSEJO DE AGENTES',
     description: 'Mod para Claude Code: un panel naranja y negro al costado del chat con un cuadrante por cada sesión de IA que coordina la principal: quién trabaja, quién espera, quién te necesita y qué PR está listo. Incluye modo demo.',
