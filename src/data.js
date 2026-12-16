@@ -81,7 +81,6 @@ export const projects = [
     tech: ['C#', 'ASP.NET Core', '.NET 10', 'SOAP', 'DGI'],
     difficulty: 5,
     color: 'yellow',
-    kind: 'windows',
     privado: true,
     demo: '/Portfolio/cfe-intercambio/presentacion.pdf',
     etiquetaDemo: 'VER PRESENTACIÓN',
