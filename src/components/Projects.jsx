@@ -33,6 +33,7 @@ export default function Projects({ onPlay }) {
               </span>
             </div>
             {p.kind && <span className={`demo-badge bg-${p.color}`}>{KIND_LABEL[p.kind]}</span>}
+            {p.privado && <span className="demo-badge badge-privado">🔒 CÓDIGO PRIVADO</span>}
             <h3 className={`neon-${p.color}`}>{p.title}</h3>
             <p>{p.description}</p>
             <ul className="tags">
@@ -48,7 +49,12 @@ export default function Projects({ onPlay }) {
               >
                 {p.demo ? '▶ PLAY' : '▶ VER REPO'}
               </a>
-              {p.demo && (
+              {p.demo && !p.code && p.contacto && (
+                <a className="btn btn-contacto" href={p.contacto} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
+                  ✉ CONTACTO
+                </a>
+              )}
+              {p.demo && p.code && (
                 <a className="btn" href={p.code} target="_blank" rel="noreferrer" onClick={() => beep('select')}>
                   {'</>'} CODE
                 </a>
