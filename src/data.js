@@ -77,7 +77,7 @@ export const trophies = [
 export const projects = [
   {
     title: 'CFE INTERCAMBIO',
-    description: 'Módulo listo para enchufar a cualquier sistema de facturación: implementa el estándar de DGI para intercambiar CFE entre empresas (SOAP + WS-Security), valida todo lo que recibe y lo entrega por API o carpeta. Se vende por separado; el código es privado.',
+    description: 'Módulo listo para enchufar a cualquier sistema de facturación: implementa el estándar de DGI para intercambiar CFE entre empresas (SOAP + WS-Security), valida todo lo que recibe y lo entrega por API, carpeta o email. Las empresas sin web service se suman con un email, y el destino de cada CFE se resuelve solo, con el padrón. Se vende por separado; el código es privado.',
     tech: ['C#', 'ASP.NET Core', '.NET 10', 'SOAP', 'DGI'],
     difficulty: 5,
     color: 'yellow',
