@@ -89,7 +89,7 @@ export const projects = [
   },
   {
     title: 'CONSEJO DE AGENTES',
-    description: 'Mod para Claude Code: un panel naranja y negro al costado del chat con un cuadrante por cada sesión de IA que coordina la principal: quién trabaja, quién espera, quién te necesita y qué PR está listo. Incluye modo demo.',
+    description: 'Mi forma de trabajar con varios agentes de IA: una sesión coordina y reparte, y cada agente hace su cambio en su propio repo y abre un PR con pruebas. Otro agente audita los PR sensibles y la última palabra es mía. Este mod para Claude Code lo muestra en un panel en vivo, con modo demo.',
     tech: ['TypeScript', 'Claude Code', 'HTML', 'Plugin'],
     difficulty: 3,
     color: 'pink',
